@@ -1,0 +1,346 @@
+/**
+ * Agent Communication Animations
+ * Beautiful flowing animations for agent-to-agent communication
+ */
+
+/* Main container */
+.agent-communication {
+    padding: 1rem;
+    margin: 1rem 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-radius: 1rem;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.agent-comm-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Agent Nodes */
+.agent-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.agent-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--agent-color, #6366f1), rgba(139, 92, 246, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+.agent-emoji {
+    font-size: 1.75rem;
+}
+
+.agent-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Pulse animation for active agent */
+.pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--agent-color, #6366f1);
+    animation: pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+/* Listening pulse for receiving agent */
+.listening-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--agent-color, #8b5cf6), transparent);
+    animation: listening-glow 2s ease-in-out infinite alternate;
+    opacity: 0.5;
+}
+
+@keyframes listening-glow {
+    0% {
+        box-shadow: 0 0 10px var(--agent-color, #8b5cf6);
+    }
+
+    100% {
+        box-shadow: 0 0 25px var(--agent-color, #8b5cf6), 0 0 50px rgba(139, 92, 246, 0.3);
+    }
+}
+
+/* Connection Line */
+.connection-container {
+    flex: 1;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.connection-line {
+    width: 100%;
+    height: 4px;
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.data-flow {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Flowing particles */
+.flow-particle {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #6366f1, #8b5cf6, transparent);
+    position: absolute;
+    animation: flow-right 1.2s ease-in-out infinite;
+}
+
+.flow-particle.delay-1 {
+    animation-delay: 0.4s;
+}
+
+.flow-particle.delay-2 {
+    animation-delay: 0.8s;
+}
+
+@keyframes flow-right {
+    0% {
+        left: -20px;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Message bubble on connection */
+.comm-message {
+    background: rgba(99, 102, 241, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    max-width: 100%;
+}
+
+.message-text {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    display: block;
+}
+
+/* Fade in animation */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Thinking Bubble */
+.thinking-bubble {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 1rem;
+    padding: 1rem;
+    margin: 0.5rem 0;
+}
+
+.thinking-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.thinking-emoji {
+    font-size: 1.25rem;
+}
+
+.thinking-name {
+    font-weight: 600;
+    color: white;
+    font-size: 0.875rem;
+}
+
+.thinking-arrow {
+    color: rgba(139, 92, 246, 0.6);
+    font-size: 1rem;
+}
+
+.consulting-text {
+    font-size: 0.75rem;
+    color: rgba(139, 92, 246, 0.8);
+}
+
+.thinking-content {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+}
+
+.thinking-dots {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.thinking-dots .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.6);
+    animation: thinking-bounce 1.4s ease-in-out infinite;
+}
+
+.thinking-dots .dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dots .dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinking-bounce {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* Handoff Message */
+.handoff-message {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-radius: 0.75rem;
+    border-left: 3px solid #8b5cf6;
+}
+
+.handoff-visual {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.handoff-agent {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.handoff-emoji {
+    font-size: 1rem;
+}
+
+.handoff-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.handoff-arrow {
+    width: 24px;
+    height: 24px;
+    color: #8b5cf6;
+    animation: arrow-pulse 1.5s ease-in-out infinite;
+}
+
+.arrow-svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes arrow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translateX(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(3px);
+    }
+}
+
+.handoff-text {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+.handoff-text strong {
+    color: white;
+}
+
+.handoff-reason {
+    color: rgba(255, 255, 255, 0.5);
+}

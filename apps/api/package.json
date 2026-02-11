@@ -1,0 +1,25 @@
+{
+    "name": "hushh-agent-api",
+    "version": "1.0.0",
+    "type": "module",
+    "dependencies": {
+        "@azure/msal-node": "^5.0.2",
+        "@libsql/client": "^0.17.0",
+        "@prisma/adapter-libsql": "^7.3.0",
+        "@prisma/client": "^7.3.0",
+        "@types/multer": "^2.0.0",
+        "amadeus": "^11.0.0",
+        "axios": "^1.13.3",
+        "googleapis": "^170.1.0",
+        "jsforce": "^3.10.13",
+        "multer": "^2.0.2",
+        "openai": "^6.16.0",
+        "plaid": "^41.0.0"
+    },
+    "prisma": {
+        "seed": "tsx prisma/seed.ts"
+    },
+    "devDependencies": {
+        "prisma": "^7.3.0"
+    }
+}

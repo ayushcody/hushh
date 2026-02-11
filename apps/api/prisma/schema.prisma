@@ -1,0 +1,323 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String?  @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  conversations Conversation[]
+  memories      AgentMemory[]
+  
+  // Creator Dashboard Relations
+  creatorDataSources CreatorDataSource[]
+  brandRequests      BrandRequest[]
+  earningsRecords    EarningsRecord[]
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String   @default("New Chat")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages Message[]
+}
+
+model Message {
+  id             String   @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String   // 'user', 'assistant', 'system'
+  content        String
+  metadata       String?  // JSON string
+  createdAt      DateTime @default(now())
+}
+
+model AgentMemory {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  key       String
+  value     String   // JSON string
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, key])
+}
+
+model VectorEmbedding {
+  id        String                 @id @default(uuid())
+  content   String
+  embedding String                 // JSON string of Float[]
+  metadata  String?                // JSON string
+  createdAt DateTime               @default(now())
+}
+
+// ============================================================
+// Canonical Memory + Agent Architecture Tables
+// ============================================================
+
+enum ThreadSection {
+  finance
+  creator
+  general
+}
+
+enum AgentId {
+  HPA
+  Kai
+  Nav
+}
+
+model Thread {
+  id          String        @id @default(cuid())
+  userId      String
+  section     ThreadSection
+  ownerAgent  AgentId
+  title       String        @default("New Thread")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  messages        ThreadMessage[]
+  summaries       RollingSummary[]
+  pinnedFacts     PinnedFact[]
+  financeContexts FinanceVerifiedContext[]
+  a2aSteps        A2AStep[]
+  marketplaceRefs MarketplaceRef[]
+
+  @@index([userId, section, ownerAgent])
+}
+
+model ThreadMessage {
+  id          String   @id @default(cuid())
+  threadId    String
+  agentId     AgentId
+  role        String   // user | assistant | system
+  content     String
+  attachments Json?
+  createdAt   DateTime @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+model RollingSummary {
+  id        String   @id @default(cuid())
+  threadId  String
+  agentId   AgentId
+  version   Int
+  summary   String
+  createdAt DateTime @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, agentId, version])
+}
+
+model PinnedFact {
+  id          String   @id @default(cuid())
+  threadId    String
+  agentId     AgentId
+  scope       String   // finance_only | creator_only | shared
+  key         String
+  value       Json
+  source      String
+  lastVerified DateTime?
+  expiresAt   DateTime?
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, agentId, scope, key])
+  @@unique([threadId, agentId, scope, key])
+}
+
+model FinanceVerifiedContext {
+  id            String   @id @default(cuid())
+  threadId      String
+  version       Int
+  currency      String
+  inputs        Json     // numbers + sources + timestamps
+  assumptions   Json
+  stalenessRules Json
+  createdAt     DateTime @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, version])
+}
+
+model ConsentBit {
+  id        String   @id @default(cuid())
+  userId    String
+  scope     String   // finance | creator | marketplace | general
+  field     String   // per-field identifier
+  state     String   // granted | revoked | limited
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, scope, field])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String   @default("unknown") // Backwards compatibility
+  actor       String   // HPA | Kai | Nav | tool
+  actionType  String
+  tool        String?
+  payloadHash String
+  metadata    String?  // JSON string for non-sensitive details
+  outcome     String
+  createdAt   DateTime @default(now())
+
+  @@index([userId, actor, createdAt])
+}
+
+model A2AStep {
+  id          String   @id @default(cuid())
+  threadId    String
+  fromAgent   AgentId
+  toAgent     AgentId
+  status      String   // queued | running | waiting | needs-approval | done | failed
+  payloadPreview Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+model MarketplaceItem {
+  id          String   @id @default(cuid())
+  itemType    String   // tool | template | agent | plugin | workflow | asset
+  label       String
+  description String?
+  metadata    Json?
+  updatedAt   DateTime @updatedAt
+
+  refs MarketplaceRef[]
+
+  @@index([itemType, label])
+}
+
+model MarketplaceRef {
+  id        String   @id @default(cuid())
+  threadId  String
+  agentId   AgentId
+  itemId    String
+  usedAt    DateTime @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  item   MarketplaceItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, agentId])
+}
+
+enum ConsentCategoryId {
+  financial
+  identity
+  location
+  social
+  health
+  browsing
+  purchase
+}
+
+enum ConsentState {
+  granted
+  revoked
+  limited
+}
+
+model ConsentRecord {
+  id          String             @id @default(cuid())
+  userId      String
+  category    ConsentCategoryId
+  state       ConsentState
+  grantedTo   Json               @default("[]")
+  limitedUntil DateTime?
+  purpose     String?
+  lastUpdated DateTime           @updatedAt
+  createdAt   DateTime           @default(now())
+
+  @@unique([userId, category])
+}
+
+model ConsentAuditEntry {
+  id            String             @id @default(cuid())
+  userId        String
+  category      ConsentCategoryId
+  previousState ConsentState
+  newState      ConsentState
+  timestamp     DateTime           @default(now())
+  source        String
+  reason        String?
+  ipAddress     String?
+}
+
+// ============================================================
+// Creator Dashboard Models (Replaces In-Memory Mock Data)
+// ============================================================
+
+model CreatorDataSource {
+  id              String   @id @default(cuid())
+  userId          String
+  key             String   // e.g., 'instagram', 'twitter' - maps to UI icons
+  name            String
+  category        String   // social | purchase | location | preferences | financial
+  enabled         Boolean  @default(true)
+  monthlyValue    Float
+  usagePercent    Int
+  accessingBrands String   // JSON string of string[]
+  description     String
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+model BrandRequest {
+  id            String   @id @default(cuid())
+  userId        String
+  brandName     String
+  dataRequested String   // JSON string of string[]
+  offerAmount   Float
+  status        String   // pending | accepted | declined | countered
+  expiresInDays Int
+  message       String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+model EarningsRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  date      DateTime // Represents the month/day
+  amount    Float
+  breakdown String   // JSON string of { source: string, amount: number }[]
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}

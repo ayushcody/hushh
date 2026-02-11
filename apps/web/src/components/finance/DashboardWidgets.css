@@ -1,0 +1,383 @@
+/* Dashboard Widgets Styles */
+
+.widget {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.widget-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+    flex: 1;
+}
+
+.widget-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.widget-icon.gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.widget-period {
+    font-size: 12px;
+    color: #64748b;
+    padding: 4px 8px;
+    background: #0f1111;
+    border-radius: 6px;
+}
+
+/* Budget Gauge (Semi-circle) */
+.budget-meter {
+    text-align: center;
+}
+
+.budget-semi-circle {
+    position: relative;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    aspect-ratio: 2/1.2;
+}
+
+.progress-gauge {
+    width: 100%;
+    height: auto;
+}
+
+.gauge-bg {
+    stroke: #2a2a2a;
+}
+
+.gauge-fill {
+    transition: stroke-dashoffset 0.8s ease-out;
+}
+
+.gauge-content {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.budget-percentage {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+}
+
+.budget-label {
+    font-size: 13px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.budget-details {
+    background: #141414;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #1f1f1f;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.budget-row:last-child {
+    border-bottom: none;
+}
+
+.budget-row.remaining {
+    font-weight: 600;
+}
+
+.budget-value {
+    font-weight: 600;
+    color: white;
+}
+
+/* Net Worth Card */
+.net-worth-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.net-worth-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.net-worth-value .currency {
+    font-size: 24px;
+    color: #94a3b8;
+}
+
+.net-worth-value .amount {
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+}
+
+.net-worth-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.net-worth-change.positive {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+}
+
+.net-worth-change.negative {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* Spending Breakdown */
+.spending-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.spending-segment {
+    transition: width 0.5s ease;
+}
+
+.spending-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spending-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.spending-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.spending-icon {
+    font-size: 18px;
+}
+
+.spending-name {
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.spending-amount {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.spending-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #2a2a2a;
+    font-size: 15px;
+    color: #94a3b8;
+}
+
+.total-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+}
+
+/* Quick Stats Grid */
+.quick-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.quick-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.stat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-info .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+}
+
+.stat-info .stat-label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-change {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.stat-change.positive {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+}
+
+.stat-change.negative {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* Recent Activity */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #141414;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.activity-item:hover {
+    background: #1f1f1f;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.activity-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity-desc {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.activity-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.activity-amount {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.activity-time {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quick-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .net-worth-value .amount {
+        font-size: 32px;
+    }
+
+    .budget-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .budget-percentage {
+        font-size: 24px;
+    }
+}

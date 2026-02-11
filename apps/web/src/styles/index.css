@@ -1,0 +1,336 @@
+/* Tailwind v4 CSS */
+@import "tailwindcss";
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Figtree:wght@300;400;500;600;700&display=swap');
+
+/* Custom Theme */
+@theme {
+  --font-figtree: 'Figtree', sans-serif;
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-card: var(--color-card);
+  --color-border: var(--color-border);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+}
+
+/* Theme Variables */
+:root {
+  /* Light Mode (Premium contrast) */
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-card: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  /* Interactive colors - subtle, professional */
+  --color-interactive: #6366F1;
+  /* Indigo - primary actions */
+  --color-interactive-hover: #4F46E5;
+  /* Darker indigo */
+  --color-interactive-muted: #E0E7FF;
+  /* Light indigo for backgrounds */
+  --color-accent: #0D9488;
+  /* Teal - secondary actions */
+  --color-accent-hover: #0F766E;
+  /* Darker teal */
+  --color-danger: #DC2626;
+  /* Red for destructive */
+  --color-danger-hover: #B91C1C;
+  --grid-color: rgba(15, 23, 42, 0.05);
+  --grid-mask: radial-gradient(circle at center, white 0%, transparent 80%);
+}
+
+:root[class~="dark"] {
+  /* Dark Mode (High-end OLED) */
+  --color-background: #0B0C0C;
+  --color-surface: #121212;
+  /* Slightly lighter than bg */
+  --color-card: #1E1E22;
+  /* Distinct card color */
+  --color-border: #2E3035;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  /* Interactive colors - dark mode */
+  --color-interactive: #818CF8;
+  /* Lighter indigo for dark bg */
+  --color-interactive-hover: #A5B4FC;
+  /* Even lighter */
+  --color-interactive-muted: #312E81;
+  /* Dark indigo for backgrounds */
+  --color-accent: #2DD4BF;
+  /* Teal for dark */
+  --color-accent-hover: #5EEAD4;
+  --color-danger: #EF4444;
+  --color-danger-hover: #F87171;
+  --grid-color: rgba(255, 255, 255, 0.03);
+  --grid-mask: radial-gradient(circle at center, black 0%, transparent 85%);
+}
+
+/* Base transitions for theme switching */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-once {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes nav-genie-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--genie-x, 240px), var(--genie-y, 240px)) scale(0.08);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.02);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes nav-genie-out {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--genie-x, 240px), var(--genie-y, 240px)) scale(0.08);
+    filter: blur(8px);
+  }
+}
+
+@keyframes kai-genie-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--genie-x, 240px), var(--genie-y, 240px)) scale(0.08);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.02);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes kai-genie-out {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--genie-x, 240px), var(--genie-y, 240px)) scale(0.08);
+    filter: blur(8px);
+  }
+}
+
+@utility nav-genie-open {
+  animation: nav-genie-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility nav-genie-close {
+  animation: nav-genie-out 350ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@utility kai-genie-open {
+  animation: kai-genie-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility kai-genie-close {
+  animation: kai-genie-out 350ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* Utility Classes */
+@utility animate-fade-in {
+  animation: fade-in 200ms ease-out;
+}
+
+@utility animate-pulse-once {
+  animation: pulse-once 1s ease-out 1;
+}
+
+/* Scroll Reveal Animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-reveal {
+  animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility animate-reveal-scale {
+  animation: reveal-scale 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Parallax utilities - use with --scroll-y CSS variable */
+@utility parallax-slow {
+  will-change: transform;
+  transform: translateY(calc(var(--scroll-y, 0) * 0.3px));
+}
+
+@utility parallax-medium {
+  will-change: transform;
+  transform: translateY(calc(var(--scroll-y, 0) * 0.5px));
+}
+
+@utility parallax-fast {
+  will-change: transform;
+  transform: translateY(calc(var(--scroll-y, 0) * -0.2px));
+}
+
+/* Staggered animation delays */
+@utility stagger-1 {
+  animation-delay: 100ms;
+}
+
+@utility stagger-2 {
+  animation-delay: 200ms;
+}
+
+@utility stagger-3 {
+  animation-delay: 300ms;
+}
+
+@utility stagger-4 {
+  animation-delay: 400ms;
+}
+
+@utility stagger-5 {
+  animation-delay: 500ms;
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility cloudy-grid {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: var(--grid-mask);
+    -webkit-mask-image: var(--grid-mask);
+    pointer-events: none;
+  }
+}
+
+/* Base Styles */
+body {
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+*,
+button,
+input,
+select,
+textarea {
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+/* Note: Nav link hover animations are handled inline in AppLayout.tsx using Tailwind classes */
+
+/* Glassmorphism Utilities */
+@utility glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}

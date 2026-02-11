@@ -1,0 +1,69 @@
+{
+  "intents": [
+    [
+      "intent_d7ed1ddf-d30e-4398-ac12-a741935b2b67",
+      {
+        "id": "intent_d7ed1ddf-d30e-4398-ac12-a741935b2b67",
+        "fromAgent": "lifestyle_agent",
+        "toAgent": "merchant",
+        "amount": 300,
+        "currency": "USD",
+        "description": "Booking: Book me a flight to Pune",
+        "createdAt": "2026-01-25T21:08:38.420Z"
+      }
+    ],
+    [
+      "intent_78583656-4359-457e-b20e-ebeb5f646822",
+      {
+        "id": "intent_78583656-4359-457e-b20e-ebeb5f646822",
+        "fromAgent": "lifestyle_agent",
+        "toAgent": "merchant",
+        "amount": 500,
+        "currency": "USD",
+        "description": "Booking: book hotel for 500",
+        "createdAt": "2026-01-25T21:09:25.754Z"
+      }
+    ]
+  ],
+  "authorizations": [],
+  "transactions": [
+    [
+      "txn_f6af87f5-dbda-463c-873e-cb35489b7fb5",
+      {
+        "id": "txn_f6af87f5-dbda-463c-873e-cb35489b7fb5",
+        "intentId": "intent_d7ed1ddf-d30e-4398-ac12-a741935b2b67",
+        "fromAgent": "lifestyle_agent",
+        "toAgent": "merchant",
+        "amount": 300,
+        "currency": "USD",
+        "status": "completed",
+        "timestamp": "2026-01-25T21:09:08.257Z",
+        "metadata": {
+          "paymentMethod": "card",
+          "cartId": "cart_preview_1769375318441_vibc14w",
+          "paymentMandateIssuer": "did:web:hushh.ai",
+          "paymentMandateProof": "eyJhbGciOiJFUzI1NksiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE..."
+        }
+      }
+    ],
+    [
+      "txn_0e5bf1ee-0b86-4b77-8eb9-d9038be3b49f",
+      {
+        "id": "txn_0e5bf1ee-0b86-4b77-8eb9-d9038be3b49f",
+        "intentId": "intent_78583656-4359-457e-b20e-ebeb5f646822",
+        "fromAgent": "lifestyle_agent",
+        "toAgent": "merchant",
+        "amount": 500,
+        "currency": "USD",
+        "status": "completed",
+        "timestamp": "2026-01-25T21:09:28.136Z",
+        "metadata": {
+          "paymentMethod": "card",
+          "cartId": "cart_preview_1769375365764_zelcb69",
+          "paymentMandateIssuer": "did:web:hushh.ai",
+          "paymentMandateProof": "eyJhbGciOiJFUzI1NksiLCJ0eXAiOiJKV1QifQ.eyJpYXQiOjE..."
+        }
+      }
+    ]
+  ]
+}

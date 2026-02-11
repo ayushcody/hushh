@@ -1,0 +1,31 @@
+[
+  {
+    "id": "ORD-MKVLOY4F",
+    "items": [
+      {
+        "productId": "iphone-15-pro-max",
+        "name": "Apple iPhone 15 Pro Max",
+        "price": 159900,
+        "quantity": 1,
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800"
+      },
+      {
+        "productId": "iphone-15-pro",
+        "name": "Apple iPhone 15 Pro",
+        "price": 134900,
+        "quantity": 1,
+        "image": "https://images.unsplash.com/photo-1696446702183-cbd13d78e1e7?w=800"
+      }
+    ],
+    "total": 294800,
+    "paymentMethod": "Stripe",
+    "status": "confirmed",
+    "paymentStatus": "paid",
+    "paymentInfo": {
+      "id": "pi_1769458142187862",
+      "status": "succeeded",
+      "amount_received": 1000
+    },
+    "createdAt": "2026-01-26T20:09:04.195Z"
+  }
+]
