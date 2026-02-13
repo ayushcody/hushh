@@ -68,11 +68,11 @@ export function AppLayout({ children }: AppLayoutProps) {
                             to="/"
                             className="font-semibold text-lg hover:opacity-80 transition flex items-center"
                         >
-                            {/* Light Mode Logo */}
+                            {/* Light Mode Logo - use invert filter to make it visible */}
                             <img
                                 src="/hushh-logo.svg"
                                 alt="Hushh"
-                                className="h-8 w-auto dark:hidden filter brightness-0 hover:opacity-80 transition-opacity"
+                                className="h-8 w-auto dark:hidden filter invert brightness-0 hover:opacity-80 transition-opacity"
                             />
                             {/* Dark Mode Logo */}
                             <img
